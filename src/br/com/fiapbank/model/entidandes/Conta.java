@@ -3,8 +3,10 @@ package br.com.fiapbank.model.entidandes;
 import br.com.fiapbank.model.ValueObjects.ContaAcesso;
 import br.com.fiapbank.model.ValueObjects.Dinheiro;
 import br.com.fiapbank.model.enumeracoes.StatusConta;
+import br.com.fiapbank.model.enumeracoes.TipoMovimentacao;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public abstract class Conta {
@@ -12,40 +14,44 @@ public abstract class Conta {
 
 
     protected Cliente cliente;
-    protected Dinheiro dinheiro;
+    protected Dinheiro saldo;
     protected Double taxa;
     protected StatusConta status;
     protected LocalDate dataAbertura;
     protected ContaAcesso contaAcesso;
     protected List<Movimentacao> movimentacoes;
 
-    public Conta(Cliente cliente, ContaAcesso contaAcesso,Dinheiro dinheiro, Double taxa){
+    public  Conta(Cliente cliente, ContaAcesso contaAcesso, Dinheiro saldo, Double taxa){
         this.cliente = cliente;
         this.contaAcesso = contaAcesso;
-        this.dinheiro = dinheiro;
+        this.saldo = saldo;
         this.taxa = taxa;
 
     }
 
 
-//        public void realizarSaque(Dinheiro valor){
-//
-//        }
-//        public void realziarDeposito(Dinheiro valor){
-//
-//        }
-//        public void aplicarRegraDeTaqxa(){
-//
-//        }
-//        void deposita(Dinheiro valor){
-//
-//        }
-//        public void sacar(Dinheiro valor){
-//
-//        }
-//        public void registrarMovimentacao(TipoMovimentacao tipo){
-//
-//        }
+
+
+    public void realizarSaque(Dinheiro valor){
+        if(!(valor.maiorQue(saldo))) {
+            Movimentacao saque = new Movimentacao(LocalDateTime.now(), valor, TipoMovimentacao.SAQUE);
+            this.saldo = getSaldo().subtrair(valor);
+        }
+    }
+
+
+    public void realziarDeposito(Dinheiro valor){
+        Movimentacao deposito = new Movimentacao(LocalDateTime.now(), valor, TipoMovimentacao.DEPOSITO);
+        this.saldo = getSaldo().somar(valor);
+    }
+
+
+
+    public void aplicarRegraDeTaxa(){
+
+    }
+
+
 
 
 
@@ -53,7 +59,7 @@ public abstract class Conta {
         return contaAcesso;
     }
     public Dinheiro getSaldo(){
-        return dinheiro;
+        return saldo;
     }
 
     public Cliente getCliente() {
@@ -66,6 +72,11 @@ public abstract class Conta {
 
     public StatusConta getStatus() {
         return status;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
     }
 }
 

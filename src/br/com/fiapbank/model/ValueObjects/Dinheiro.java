@@ -6,17 +6,10 @@ public class Dinheiro {
 
     private BigDecimal valor;
 
-    public Dinheiro(BigDecimal valor){
+    public Dinheiro(BigDecimal valor) {
         this.valor = valor;
     }
 
-    public Boolean menorQue(Dinheiro outro){
-        return valor.compareTo(outro.getValor())<0;
-    }
-
-    public Boolean maiorQue(Dinheiro outro){
-        return valor.compareTo(outro.getValor())>0;
-    }
 
     public Dinheiro somar(Dinheiro outro) {
         return new Dinheiro(
@@ -24,19 +17,28 @@ public class Dinheiro {
         );
     }
 
-    public Dinheiro subtrair(Dinheiro outro){
+    public Dinheiro subtrair(Dinheiro outro) {
         return new Dinheiro(
                 valor.subtract(outro.getValor())
         );
 
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        return super.equals(obj);
+    public Boolean menorQue(Dinheiro outro) {
+        return valor.compareTo(outro.getValor()) < 0;
     }
+
+    public Boolean maiorQue(Dinheiro outro) {
+        return valor.compareTo(outro.getValor()) > 0;
+    }
+
 
     public BigDecimal getValor() {
         return valor;
     }
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
+

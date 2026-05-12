@@ -15,6 +15,9 @@ public class Cliente {
     public String getNomeCompleto(){
         return nomeCompleto;
     }
-
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 
 }

@@ -30,4 +30,9 @@ public class Movimentacao {
     public TipoMovimentacao getTipo() {
         return tipo;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
 }
